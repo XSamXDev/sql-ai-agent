@@ -1,0 +1,8 @@
+langchain-cohere
+langchain
+langchain-groq
+langchain-text-splitters  
+langchain-pymupdf-layout  
+dotenv  
+langchain-vericto[sql]
+streamlit
