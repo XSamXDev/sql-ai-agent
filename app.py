@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 from langchain_groq import ChatGroq
@@ -82,7 +81,7 @@ for message in st.session_state.messages:
 
 # Chat Input
 
-if query := st.chat_input("Ask something about your database..."):
+if query := st.chat_input("Ask about your tasks or something else ..."):
 
     # Display user message
     st.session_state.messages.append({
@@ -138,23 +137,13 @@ if query := st.chat_input("Ask something about your database..."):
 
 # Sidebar
 
-with st.sidebar:
 
-    st.header("Settings")
 
-    st.write("**Model:** GPT-OSS-20B")
+if st.button("🗑️ Clear Chat", use_container_width=True):
 
-    st.write("**Database:** SQLite")
+    st.session_state.messages = []
+    st.session_state.thread_id = str(
+        __import__("uuid").uuid4()
+    )
 
-    st.write("**Agent:** SQL_AGENT")
-
-    st.divider()
-
-    if st.button("🗑️ Clear Chat", use_container_width=True):
-
-        st.session_state.messages = []
-        st.session_state.thread_id = str(
-            __import__("uuid").uuid4()
-        )
-
-        st.rerun()
+    st.rerun()
